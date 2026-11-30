@@ -29,7 +29,7 @@ If there are so parameters to be changed, they should be altered in the *config.
 
 ## Before Running
 ### Different Environments
-To be able to run this project, there are some things that should already be installed on the user's Linuc command line:
+To be able to run this project, there are some things that should already be installed on the user's Linux command line:
 
 **-->** Snakemake conda environment. If it is not installed, the next command will install it:
 
@@ -52,13 +52,14 @@ conda env create --name rachis-qiime-2026.7 --file https://raw.githubusercontent
 The main folder structure is:
 ```text
 PopulationName/
+├── metadata/
 ├── raw_data/
 ├── resources/
 ├── results/
 ├── scripts/
 └── logs/
 ```
-The logs/ and results/ folders are created by the *Snakefile* and the scripts, **however** inside the main folder, there needs to be already a raw_data/ folder (with all the .fastq.gz raw files) and a scripts/ folder (with all the scripts done to be used by the *Snakefile*).
+The logs/, results/ and resources/ folders are created by the *Snakefile* and the scripts, **however** inside the main folder, there needs to be already a raw_data/ folder (with all the .fastq.gz raw files), a scripts/ folder (with all the scripts done to be used by the *Snakefile*) and a metadata/ folder (with all the metadata files to be converted into a single file).
 
 ### Scripts
 #### run_fastqc.sh

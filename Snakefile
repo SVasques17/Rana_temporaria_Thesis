@@ -67,7 +67,10 @@ rule all:
 		RESULTS + "/dada2/table_vizualization.qzv",
 		RESULTS + "/dada2/feature_frequencies.qza",
 		RESULTS + "/dada2/sample_frequencies.qza",
-		RESULTS + "/taxonomy/taxonomy.qza"
+		RESULTS + "/taxonomy/taxonomy.qza",
+		"metadata/metadata.tsv",
+		"metadata/filtered_metadata.tsv",
+		RESULTS + "/taxonomy/taxa-bar-plots.qzv"
 
 ## FastQC before cleaning with FastP
 rule fastqc_before:
@@ -375,3 +378,76 @@ rule taxonomy_classification:
 			{threads} \
 			> {log:q} 2>&1
 		"""
+
+# Script to merge the metadata files 
+
+rule merge_metadata:
+	input:
+		script = SCRIPTS + "/merge_metadata.py",
+		metadata_dir = "metadata/source",
+		fastq_dir = "raw_data"
+
+	output:
+		metadata = "metadata/metadata.tsv"
+
+	log:
+		LOGS + "/metadata/merge_metadata.log"
+
+	shell:
+		"""
+		mkdir -p "$(dirname {output.metadata:q})"
+		mkdir -p "$(dirname {log:q})"
+		conda run --no-capture-output -n {QC_ENV:q} \
+			python {input.script:q} \
+			> {log:q} 2>&1
+		"""
+
+# Script to filter the metadata.tsv
+
+rule filter_metadata:
+	input:
+		metadata = "metadata/metadata.tsv",
+		script = SCRIPTS + "/filter_metadata.py"
+
+	output:
+		"metadata/filtered_metadata.tsv"
+
+	log:
+		LOGS + "/metadata/filter_metadata.log"
+
+	shell:
+		"""
+		mkdir -p "$(dirname {log:q})"
+		conda run --no-capture-output -n {QC_ENV:q} \
+			python scripts/filter_metadata.py \	
+			> {log:q} 2>&1
+		"""
+
+# Script to create the barplots for the taxonomy classification
+
+rule taxa_barplot:
+	input:
+		table=config["barplots"]["table"],
+		taxonomy=config["barplots"]["taxonomy"],
+		metadata=config["barplots"]["metadata"],
+		script=SCRIPTS + "/taxa_barplot.sh"
+
+	output:
+		"results/taxonomy/taxa-bar-plots.qzv"
+
+	log:
+		LOGS + "/taxonomy/taxa_barplot.log"
+
+	shell:
+		"""
+		mkdir -p "$(dirname {output:q})"
+		mkdir -p "$(dirname {log:q})"
+		conda run --no-capture-output -n {QIIME2_ENV:q} \
+			bash {input.script:q} \
+			{input.table:q} \
+			{input.taxonomy:q} \
+			{input.metadata:q} \
+			{output:q} \
+			> {log:q} 2>&1
+		"""
+

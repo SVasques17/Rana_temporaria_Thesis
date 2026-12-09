@@ -37,3 +37,10 @@ taxonomy:
   classifier_url: "https://www.arb-silva.de/fileadmin/silva_databases/current/QIIME2/2026.7/SSU/V3V4-341f-806r/uniform/SILVA_144_SSURef_NR99_uniform_classifier_V3V4-341f-806r.qza"
   classifier_file: "resources/classifiers/SILVA_144_SSURef_NR99_uniform_classifier_V3V4-341f-806r.qza"
   confidence: 0.7
+
+# Taxonomic Barplots
+barplots:
+  table: "results/dada2/table.qza"
+  taxonomy: "results/taxonomy/taxonomy.qza"
+  metadata: "metadata/filtered_metadata.tsv"
+  output: "results/taxonomy/taxa-bar-plots.qzv"

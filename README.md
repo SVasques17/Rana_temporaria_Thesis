@@ -89,6 +89,9 @@ With this script, the right classifier can be downloaded from the SILVA database
 #### run_taxonomic_classification.sh
 This script generates the *taxonomy.qza* file that shows all of the biological taxa assigned to the ASV features of all the samples.
 
+#### taxa_barplot.sh
+This script generates the barplots with the taxonomic clasffication of each ASV feature identified. For this, all the sample metadata files had to be converted into a single one (using the *merge_metadata.py* python script) and then in my specific case filtered (using the *filter_metadata.py* python script).
+
 ## How to Run
 To verify the integrity of every file and if everything will run smoothly, first the user should run the following command:
 ```text

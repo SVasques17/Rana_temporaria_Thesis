@@ -52,14 +52,14 @@ conda env create --name rachis-qiime-2026.7 --file https://raw.githubusercontent
 The main folder structure is:
 ```text
 PopulationName/
+├── logs/
 ├── metadata/
 ├── raw_data/
 ├── resources/
 ├── results/
-├── scripts/
-└── logs/
+└── scripts/ 
 ```
-The logs/, results/ and resources/ folders are created by the *Snakefile* and the scripts, **however** inside the main folder, there needs to be already a raw_data/ folder (with all the .fastq.gz raw files), a scripts/ folder (with all the scripts done to be used by the *Snakefile*) and a metadata/ folder (with all the metadata files to be converted into a single file).
+The logs/, results/ and resources/ folders are created by the *Snakefile* and the scripts, **however** inside the main folder, there needs to be already a raw_data/ folder (with all the .fastq.gz raw files), a scripts/ folder (with all the scripts done to be used by the *Snakefile*) and a metadata/ folder (with all of the metadata files to be converted into a single file in a folder named source/).
 
 ### Scripts
 #### run_fastqc.sh
@@ -91,6 +91,9 @@ This script generates the *taxonomy.qza* file that shows all of the biological t
 
 #### taxa_barplot.sh
 This script generates the barplots with the taxonomic clasffication of each ASV feature identified. For this, all the sample metadata files had to be converted into a single one (using the *merge_metadata.py* python script) and then in my specific case filtered (using the *filter_metadata.py* python script).
+
+#### run_phylogenetic_attribution.sh
+This script generates four files needed for the statistical analysis: the *rooted-tree.qza*, the *unrooted-tree.qza*, the *aligned-rep-seqd.qza* and the *masked-aligned-rep-seqs.qza*.
 
 ## How to Run
 To verify the integrity of every file and if everything will run smoothly, first the user should run the following command:

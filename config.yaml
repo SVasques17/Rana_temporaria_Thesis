@@ -44,3 +44,11 @@ barplots:
   taxonomy: "results/taxonomy/taxonomy.qza"
   metadata: "metadata/filtered_metadata.tsv"
   output: "results/taxonomy/taxa-bar-plots.qzv"
+
+# Phylogenetic Attribution 
+phylogeny:
+  sequences: "results/dada2/representative_sequences.qza"
+  alignment: "results/phylogeny/aligned-rep-seqs.qza"
+  masked_alignment: "results/phylogeny/masked-aligned-rep-seqs.qza"
+  tree: "results/phylogeny/unrooted-tree.qza"
+  rooted_tree: "results/phylogeny/rooted-tree.qza"

@@ -70,7 +70,8 @@ rule all:
 		RESULTS + "/taxonomy/taxonomy.qza",
 		"metadata/metadata.tsv",
 		"metadata/filtered_metadata.tsv",
-		RESULTS + "/taxonomy/taxa-bar-plots.qzv"
+		RESULTS + "/taxonomy/taxa-bar-plots.qzv",
+		RESULTS + "/phylogeny/rooted-tree.qza"
 
 ## FastQC before cleaning with FastP
 rule fastqc_before:
@@ -451,3 +452,36 @@ rule taxa_barplot:
 			> {log:q} 2>&1
 		"""
 
+# Script to do the phylogenetic attribution
+
+rule phylogenetic_assignment:
+	input:
+		sequences=config["phylogeny"]["sequences"],
+		script=SCRIPTS + "/run_phylogenetic_attribution.sh"
+
+	output:
+		alignment=config["phylogeny"]["alignment"],
+		masked_alignment=config["phylogeny"]["masked_alignment"],
+		tree=config["phylogeny"]["tree"],
+		rooted_tree=config["phylogeny"]["rooted_tree"]
+
+	threads: THREADS
+
+	log:
+		LOGS + "/phylogeny/phylogenetic_attribution.log"
+
+	shell:
+		"""
+		mkdir -p "$(dirname {output.rooted_tree:q})"
+		mkdir -p "$(dirname {log:q})"
+
+		conda run --no-capture-output -n {QIIME2_ENV:q} \
+			bash {input.script:q} \
+			{input.sequences:q} \
+			{output.alignment:q} \
+			{output.masked_alignment:q} \
+			{output.tree:q} \
+			{output.rooted_tree:q} \
+			{threads} \
+			> {log:q} 2>&1
+		"""
